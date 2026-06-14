@@ -34,8 +34,11 @@ exclude = [
 auto_ops = "0.3"
 paste = "1.0"
 num-traits = "0.2"
-ndarray = "0.15"
-ndarray-linalg = "0.16"
+ndarray = { version = "0.17", features = ["blas"] }
+ndarray-linalg = "0.18"
 
 [build-dependencies]
 cmake = "0.1"
+
+[patch.crates-io]
+ndarray-linalg = { git = "https://github.com/afossa/ndarray-linalg.git", rev = "3ad23e3" }

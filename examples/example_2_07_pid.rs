@@ -88,7 +88,7 @@ fn ex7_1_2() {
     const TD: f64 = 0.3;
     const SETPT: f64 = 0.0; // set point
     const DT: f64 = 0.05; // controller time step (50 ms)
-    // const UMAX: f64 = 10.0; // maximum control (Exercise 7.2.1)
+                          // const UMAX: f64 = 10.0; // maximum control (Exercise 7.2.1)
 
     let mut file = File::create("ex7_1_2.dat").unwrap();
 
@@ -133,7 +133,7 @@ fn ex7_1_3() {
     const TD: f64 = 0.3;
     const SETPT: f64 = 0.0; // set point
     const DT: f64 = 0.05; // controller time step (50 ms)
-    // const UMAX: f64 = 10.0; // maximum control (Exercise 7.2.1)
+                          // const UMAX: f64 = 10.0; // maximum control (Exercise 7.2.1)
 
     let mut file = File::create("ex7_1_3.dat").unwrap();
 
@@ -256,7 +256,7 @@ fn ex7_2_2() {
     const TD: f64 = 0.3;
     const SETPT: f64 = 0.0; // set point
     const DT: f64 = 0.05; // controller time step (50 ms)
-    // const UMAX: f64 = 10.0; // maximum control (Exercise 7.2.1)
+                          // const UMAX: f64 = 10.0; // maximum control (Exercise 7.2.1)
 
     let mut file = File::create("ex7_2_2.dat").unwrap();
 

@@ -3,7 +3,7 @@
 # This is a reduced version of the original file
 # (https://github.com/dacelib/dace/blob/master/CMakeLists.txt)
 
-cmake_minimum_required (VERSION 3.0.0)
+cmake_minimum_required (VERSION 3.10.0)
 
 project(DACECORE C)
 

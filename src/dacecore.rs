@@ -313,7 +313,13 @@ extern "C" {
     /// * `inc` - Pointer to the DA object to store the result in
     ///
     /// *This routine is __NOT__ aliasing safe! So `inc` MUST BE DIFFERENT from `ina` and `inb`.*
-    pub fn daceWeightedSum(ina: *const DA, afac: c_double, inb: *const DA, bfac: c_double, inc: *mut DA);
+    pub fn daceWeightedSum(
+        ina: *const DA,
+        afac: c_double,
+        inb: *const DA,
+        bfac: c_double,
+        inc: *mut DA,
+    );
 
     /// Perform addition of two DA objects.
     ///
@@ -940,7 +946,14 @@ extern "C" {
     ///
     /// *If estimation is not possible, zero is returned for all
     /// requested orders. in most cases this is actually not too far off.*
-    pub fn daceEstimate(ina: *const DA, ivar: c_uint, ityp: c_uint, c: *mut c_double, e: *mut c_double, nc: c_uint);
+    pub fn daceEstimate(
+        ina: *const DA,
+        ivar: c_uint,
+        ityp: c_uint,
+        c: *mut c_double,
+        e: *mut c_double,
+        nc: c_uint,
+    );
 
     /// Compute an upper and lower bound of DA object `ina` over the domain \[-1,1\]^n.
     ///
@@ -971,7 +984,13 @@ extern "C" {
     /// * `to` - Number of the independent variable to change to
     /// * `val` - Value to scale new independent variable with
     /// * `inc` - Pointer to DA object to store the result of the replacement
-    pub fn daceReplaceVariable(ina: *const DA, from: c_uint, to: c_uint, val: c_double, inc: *mut DA);
+    pub fn daceReplaceVariable(
+        ina: *const DA,
+        from: c_uint,
+        to: c_uint,
+        val: c_double,
+        inc: *mut DA,
+    );
 
     /// Perform partial evaluation of DA object `ina` by replacing independent variable
     /// number `nvar` by the value `val`.
@@ -1003,7 +1022,13 @@ extern "C" {
     /// * `a` - Linear value to scale independent variable by
     /// * `c` - Constant value to translate independent variable by
     /// * `inc` - Pointer to DA object to store the result of the translation
-    pub fn daceTranslateVariable(ina: *const DA, nvar: c_uint, a: c_double, c: c_double, inc: *mut DA);
+    pub fn daceTranslateVariable(
+        ina: *const DA,
+        nvar: c_uint,
+        a: c_double,
+        c: c_double,
+        inc: *mut DA,
+    );
 
     /// Compute an evaluation tree to efficiently evaluate several DA objects.
     ///
@@ -1015,7 +1040,14 @@ extern "C" {
     /// * `nterm` - Pointer where to store the total number of terms in evaluation tree
     /// * `nvar` - Pointer where to store the total number of variables in evaluation tree
     /// * `nord` - Pointer where to store the maximum order in evaluation tree
-    pub fn daceEvalTree(ina: *const &DA, count: c_uint, ac: *mut c_double, nterm: *mut c_uint, nvar: *mut c_uint, nord: *mut c_uint);
+    pub fn daceEvalTree(
+        ina: *const &DA,
+        count: c_uint,
+        ac: *mut c_double,
+        nterm: *mut c_uint,
+        nvar: *mut c_uint,
+        nord: *mut c_uint,
+    );
 
     /// Print the DA object `ina` to string strs (of line length `DACE_STRLEN`).
     ///

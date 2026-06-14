@@ -116,7 +116,7 @@ fn ex4_2_2(m0: f64, ecc0: f64) {
     let m = m0 + da!(1);
     let mut e = da!(kepler(m0, ecc0)); // reference solution
     let ecc = da!(ecc0); // keep eccentricity constant (4.2.2)
-    // let ecc = ecc0 + 0.1 * da!(2); // also expand w.r.t. eccentricity (4.2.3)
+                         // let ecc = ecc0 + 0.1 * da!(2); // also expand w.r.t. eccentricity (4.2.3)
 
     let mut i = 1;
     while i <= ORDER {

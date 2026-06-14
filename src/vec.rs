@@ -1,6 +1,6 @@
 use crate::*;
-use dacecore::*;
 use auto_ops::*;
+use dacecore::*;
 pub use ndarray::linalg::Dot;
 use ndarray::prelude::*;
 use ndarray::Array1;

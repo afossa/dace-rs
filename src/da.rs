@@ -447,9 +447,9 @@ impl DA {
         out
     }
 
-    simple_wrap!{trunc, daceTruncate, "Truncate the constant part of a DA object to an integer."}
+    simple_wrap! {trunc, daceTruncate, "Truncate the constant part of a DA object to an integer."}
 
-    simple_wrap!{round, daceRound, "Round the constant part of a DA object to an integer."}
+    simple_wrap! {round, daceRound, "Round the constant part of a DA object to an integer."}
 
     /// Compute the p-th root of a DA object.
     ///
@@ -463,7 +463,7 @@ impl DA {
         out
     }
 
-    simple_wrap!{sqr, daceSquare, "Compute the square of a DA object."}
+    simple_wrap! {sqr, daceSquare, "Compute the square of a DA object."}
 
     /// Compute the square of a DA object (alias of `sqr`).
     #[inline(always)]
@@ -471,13 +471,13 @@ impl DA {
         self.sqr()
     }
 
-    simple_wrap!{sqrt, daceSquareRoot, "Compute the square root of a DA object."}
+    simple_wrap! {sqrt, daceSquareRoot, "Compute the square root of a DA object."}
 
-    simple_wrap!{isrt, daceInverseSquareRoot, "Compute the inverse square root of a DA object."}
+    simple_wrap! {isrt, daceInverseSquareRoot, "Compute the inverse square root of a DA object."}
 
-    simple_wrap!{cbrt, daceCubicRoot, "Compute the cubic root of a DA object."}
+    simple_wrap! {cbrt, daceCubicRoot, "Compute the cubic root of a DA object."}
 
-    simple_wrap!{icrt, daceInverseCubicRoot, "Compute the inverse cubic root of a DA object."}
+    simple_wrap! {icrt, daceInverseCubicRoot, "Compute the inverse cubic root of a DA object."}
 
     /// Compute the hypotenuse (`(a.sqr() + b.sqr()).sqrt()`) of a DA object and the given DA argument.
     pub fn hypot<T: AsRef<DA>>(&self, oth: T) -> DA {
@@ -487,9 +487,9 @@ impl DA {
         out
     }
 
-    simple_wrap!{exp, daceExponential, "Compute the exponential of a DA object."}
+    simple_wrap! {exp, daceExponential, "Compute the exponential of a DA object."}
 
-    simple_wrap!{log, daceLogarithm, "Compute the natural logarithm of a DA object."}
+    simple_wrap! {log, daceLogarithm, "Compute the natural logarithm of a DA object."}
 
     /// Compute the logarithm of a DA object with respect to a given base.
     ///
@@ -503,17 +503,17 @@ impl DA {
         out
     }
 
-    simple_wrap!{log10, daceLogarithm10, "Compute the 10 based logarithm of a DA object."}
+    simple_wrap! {log10, daceLogarithm10, "Compute the 10 based logarithm of a DA object."}
 
-    simple_wrap!{log2, daceLogarithm2, "Compute the 2 based logarithm of a DA object."}
+    simple_wrap! {log2, daceLogarithm2, "Compute the 2 based logarithm of a DA object."}
 
-    simple_wrap!{sin, daceSine, "Compute the sine of a DA object."}
+    simple_wrap! {sin, daceSine, "Compute the sine of a DA object."}
 
-    simple_wrap!{cos, daceCosine, "Compute the cosine of a DA object."}
+    simple_wrap! {cos, daceCosine, "Compute the cosine of a DA object."}
 
-    simple_wrap!{tan, daceTangent, "Compute the tangent of a DA object."}
+    simple_wrap! {tan, daceTangent, "Compute the tangent of a DA object."}
 
-    simple_wrap!{asin, daceArcSine, "Compute the arcsine of a DA object."}
+    simple_wrap! {asin, daceArcSine, "Compute the arcsine of a DA object."}
 
     /// Compute the arccosine of a DA object.
     #[inline(always)]
@@ -521,7 +521,7 @@ impl DA {
         self.asin()
     }
 
-    simple_wrap!{acos, daceArcCosine, "Compute the arccosine of a DA object."}
+    simple_wrap! {acos, daceArcCosine, "Compute the arccosine of a DA object."}
 
     /// Compute the arccosine of a DA object.
     #[inline(always)]
@@ -529,7 +529,7 @@ impl DA {
         self.acos()
     }
 
-    simple_wrap!{atan, daceArcTangent, "Compute the arctangent of a DA object."}
+    simple_wrap! {atan, daceArcTangent, "Compute the arctangent of a DA object."}
 
     /// Compute the arctangent of a DA object.
     #[inline(always)]
@@ -561,13 +561,13 @@ impl DA {
         self.atan2(oth)
     }
 
-    simple_wrap!{sinh, daceHyperbolicSine, "Compute the hyperbolic sine of a DA object."}
+    simple_wrap! {sinh, daceHyperbolicSine, "Compute the hyperbolic sine of a DA object."}
 
-    simple_wrap!{cosh, daceHyperbolicCosine, "Compute the hyperbolic cosine of a DA object."}
+    simple_wrap! {cosh, daceHyperbolicCosine, "Compute the hyperbolic cosine of a DA object."}
 
-    simple_wrap!{tanh, daceHyperbolicTangent, "Compute the hyperbolic tangent of a DA object."}
+    simple_wrap! {tanh, daceHyperbolicTangent, "Compute the hyperbolic tangent of a DA object."}
 
-    simple_wrap!{asinh, daceHyperbolicArcSine, "Compute the hyperbolic arcsine of a DA object."}
+    simple_wrap! {asinh, daceHyperbolicArcSine, "Compute the hyperbolic arcsine of a DA object."}
 
     /// Compute the hyperbolic arcsine of a DA object.
     #[inline(always)]
@@ -575,7 +575,7 @@ impl DA {
         self.asinh()
     }
 
-    simple_wrap!{acosh, daceHyperbolicArcCosine, "Compute the hyperbolic arccosine of a DA object."}
+    simple_wrap! {acosh, daceHyperbolicArcCosine, "Compute the hyperbolic arccosine of a DA object."}
 
     /// Compute the hyperbolic arccosine of a DA object.
     #[inline(always)]
@@ -583,7 +583,7 @@ impl DA {
         self.acosh()
     }
 
-    simple_wrap!{atanh, daceHyperbolicArcTangent, "Compute the hyperbolic arctangent of a DA object."}
+    simple_wrap! {atanh, daceHyperbolicArcTangent, "Compute the hyperbolic arctangent of a DA object."}
 
     /// Compute the hyperbolic arctangent of a DA object.
     #[inline(always)]
@@ -591,11 +591,11 @@ impl DA {
         self.atanh()
     }
 
-    simple_wrap!{minv, daceMultiplicativeInverse, "Compute the multiplicative inverse of a DA object."}
+    simple_wrap! {minv, daceMultiplicativeInverse, "Compute the multiplicative inverse of a DA object."}
 
-    simple_wrap!{erf, daceErrorFunction, "Compute the error function of a DA object."}
+    simple_wrap! {erf, daceErrorFunction, "Compute the error function of a DA object."}
 
-    simple_wrap!{erfc, daceComplementaryErrorFunction, "Compute the complementary error function of a DA object."}
+    simple_wrap! {erfc, daceComplementaryErrorFunction, "Compute the complementary error function of a DA object."}
 
     /// Compute the `n`-th Bessel function of first type `J_n` of a DA object.
     ///
@@ -649,9 +649,9 @@ impl DA {
         out
     }
 
-    simple_wrap!{gamma, daceGammaFunction, "Compute the Gamma function of a DA object."}
+    simple_wrap! {gamma, daceGammaFunction, "Compute the Gamma function of a DA object."}
 
-    simple_wrap!{loggamma, daceLogGammaFunction, "Compute the Logarithmic Gamma function (i.e. the natural logarithm of Gamma) of a DA object."}
+    simple_wrap! {loggamma, daceLogGammaFunction, "Compute the Logarithmic Gamma function (i.e. the natural logarithm of Gamma) of a DA object."}
 
     /// Compute the `n`-th order Psi function, i.e. the (`n`+1)st derivative of the Logarithmic Gamma function, of a DA object.
     pub fn psi(&self, n: u32) -> Self {

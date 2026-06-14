@@ -1,7 +1,4 @@
-use cmake;
-
 fn main() {
-
     let dst = cmake::build("dacecore");
 
     println!("cargo:rerun-if-changed=dacecore");

@@ -1,6 +1,6 @@
 use crate::*;
-use dacecore::*;
 use auto_ops::*;
+use dacecore::*;
 pub use ndarray::linalg::Dot;
 use ndarray::prelude::*;
 use ndarray::Array2;
@@ -71,11 +71,8 @@ where
     }
 }
 
-impl<A, V> From<Vec<V>> for AlgebraicMatrix<A>
-where
-    V: ndarray::FixedInitializer<Elem = A>,
-{
-    fn from(v: Vec<V>) -> Self {
+impl<A, const N: usize> From<Vec<[A; N]>> for AlgebraicMatrix<A> {
+    fn from(v: Vec<[A; N]>) -> Self {
         Self(Array2::from(v))
     }
 }
