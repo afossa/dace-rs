@@ -210,7 +210,7 @@ fn ex7_1_5() {
             a.m_lb = a.m_lb.min(r);
             a.m_ub = a.m_ub.max(r);
             // actual function
-            r = (&arg[0] / 2.0).sin() / (2.0 + (&arg[1] / 2.0 + &arg[0] * &arg[0]).cos());
+            r = (&arg[0] / 2.0).sin() / (2.0 + (&arg[1] / 2.0 + arg[0] * arg[0]).cos());
             c.m_lb = c.m_lb.min(r);
             c.m_ub = c.m_ub.max(r);
         }

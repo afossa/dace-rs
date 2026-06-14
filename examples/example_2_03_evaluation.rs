@@ -19,7 +19,7 @@ fn ex3_1_1() {
         let mut xx = -HW + (i as f64) * 2.0 * HW / ((N - 1) as f64); // point on the grid on [-HW,HW]
         let rda = func.eval(xx); // note: this is not an efficient way to repeatedly evaluate the same polynomial
         xx += X0; // add expansion point x0 for double evaluation
-        let rdouble = (-&xx * &xx).exp();
+        let rdouble = (-xx * xx).exp();
         writeln!(&mut file, "{xx}   {rda}   {rdouble}").unwrap();
     }
 

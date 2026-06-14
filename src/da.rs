@@ -333,14 +333,14 @@ impl DA {
     /// let x1_y2_coeff = v.coefficient(&vec![1, 2]);
     /// assert_eq!(x1_y2_coeff, 48.0);
     /// ```
-    pub fn coefficient(&self, jj: &Vec<u32>) -> f64 {
+    pub fn coefficient(&self, jj: &[u32]) -> f64 {
         let nvar = Self::max_variables() as usize;
         let ptr;
         let mut temp;
         if jj.len() >= nvar {
             ptr = jj.as_ptr();
         } else {
-            temp = jj.clone();
+            temp = jj.to_owned();
             temp.resize(nvar, 0);
             ptr = temp.as_ptr();
         }
@@ -366,14 +366,14 @@ impl DA {
     /// v.set_coefficient(&vec![1, 2], 12.0);
     /// assert_eq!(v, 12.0 * x * y.pow(2));
     /// ```
-    pub fn set_coefficient(&mut self, jj: &Vec<u32>, coeff: f64) {
+    pub fn set_coefficient(&mut self, jj: &[u32], coeff: f64) {
         let nvar = Self::max_variables() as usize;
         let ptr;
         let mut temp;
         if jj.len() >= nvar {
             ptr = jj.as_ptr();
         } else {
-            temp = jj.clone();
+            temp = jj.to_owned();
             temp.resize(nvar, 0);
             ptr = temp.as_ptr();
         }
@@ -627,7 +627,7 @@ impl DA {
     ///
     /// * `n` - order of the Bessel function
     /// * `scaled` if true, the modified Bessel function is scaled
-    ///    by a factor `exp(-x)`, i.e. `exp(-x)I_n(x)` is returned.
+    ///   by a factor `exp(-x)`, i.e. `exp(-x)I_n(x)` is returned.
     pub fn besseli(&self, n: i32, scaled: bool) -> Self {
         let mut out = Self::new();
         unsafe { daceBesselIFunction(self, n, scaled, &mut out) };
@@ -641,7 +641,7 @@ impl DA {
     ///
     /// * `n` - order of the Bessel function
     /// * `scaled` if true, the modified Bessel function is scaled
-    ///    by a factor `exp(-x)`, i.e. `exp(-x)K_n(x)` is returned.
+    ///   by a factor `exp(-x)`, i.e. `exp(-x)K_n(x)` is returned.
     pub fn besselk(&self, n: i32, scaled: bool) -> Self {
         let mut out = Self::new();
         unsafe { daceBesselKFunction(self, n, scaled, &mut out) };
@@ -1017,7 +1017,7 @@ impl Display for DA {
         let vec_ptr = vec.as_mut_ptr();
         unsafe { daceWrite(self, vec_ptr, &mut nstr) };
         for i in 0..nstr {
-            let ptr = unsafe { vec_ptr.offset((i as usize * DACE_STRLEN) as isize) };
+            let ptr = unsafe { vec_ptr.add(i as usize * DACE_STRLEN) };
             let s = unsafe { CStr::from_ptr(ptr) };
             let s = s.to_str().expect("Error decoding string");
             writeln!(f, "{s}")?;
@@ -1215,7 +1215,7 @@ impl Pow<i32> for &DA {
     /// # Arguments
     ///
     /// * `p` - power to which the DA object is raised
-    fn pow(self: Self, p: i32) -> DA {
+    fn pow(self, p: i32) -> DA {
         let mut out = DA::new();
         unsafe { dacePower(self, p, &mut out) };
         check_exception_panic();
@@ -1230,7 +1230,7 @@ impl Pow<f64> for &DA {
     /// # Arguments
     ///
     /// * `p` - power to which the DA object is raised
-    fn pow(self: Self, p: f64) -> DA {
+    fn pow(self, p: f64) -> DA {
         let mut out = DA::new();
         unsafe { dacePowerDouble(self, p, &mut out) };
         check_exception_panic();
@@ -1245,7 +1245,7 @@ impl<T: AsRef<DA>> Pow<T> for &DA {
     /// # Arguments
     ///
     /// * `p` - power to which the DA object is raised
-    fn pow(self: Self, p: T) -> DA {
+    fn pow(self, p: T) -> DA {
         let p_ref = p.as_ref();
         // avoid using log formula if p is constant
         if p_ref.is_constant() {
@@ -1327,7 +1327,7 @@ impl FromStr for DA {
         unsafe {
             for line in s.lines() {
                 vec_ptr.copy_from(line.as_ptr() as *const c_char, line.len());
-                vec_ptr = vec_ptr.offset(DACE_STRLEN as isize);
+                vec_ptr = vec_ptr.add(DACE_STRLEN);
             }
             daceRead(&mut out, vec.as_ptr(), nstr as c_uint);
         }
@@ -1425,7 +1425,7 @@ impl Eval<&AlgebraicVector<f64>> for CompiledDA {
         }
 
         // higher order terms
-        let mut p = 2 + self.dim as usize;
+        let mut p = 2 + self.dim;
         for _ in 1..self.terms {
             let jl = self.ac[p] as usize;
             p += 1;
@@ -1524,14 +1524,14 @@ impl Eval<&AlgebraicVector<DA>> for DA {
 impl Eval<f64> for CompiledDA {
     type Output = AlgebraicVector<f64>;
     fn eval(&self, arg: f64) -> Self::Output {
-        self.eval(&darray![arg]).into()
+        self.eval(&darray![arg])
     }
 }
 
 impl<T: AsRef<DA>> Eval<T> for CompiledDA {
     type Output = AlgebraicVector<DA>;
     fn eval(&self, arg: T) -> Self::Output {
-        self.eval(&darray![arg.as_ref().to_owned()]).into()
+        self.eval(&darray![arg.as_ref().to_owned()])
     }
 }
 

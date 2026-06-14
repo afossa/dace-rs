@@ -941,8 +941,8 @@ extern "C" {
     /// * `nc` - Maximum order to estimate
     /// * `c` - C array of length nc+1 containing the grouped estimates
     /// * `err` - C array of length `min(nc, nomax) + 1` containing the residuals
-    ///    of the exponential fit at each order. If NULL is passed in, no residuals
-    ///    are computed and returned.
+    ///   of the exponential fit at each order. If NULL is passed in, no residuals
+    ///   are computed and returned.
     ///
     /// *If estimation is not possible, zero is returned for all
     /// requested orders. in most cases this is actually not too far off.*
@@ -1069,7 +1069,7 @@ extern "C" {
     ///
     /// * `ina` - Pointer to the DA object to read into
     /// * `strs` - C array of size nstrs*`DACE_STRLEN` containing the
-    ///    zero-terminated lines of length `DACE_STRLEN`
+    ///   zero-terminated lines of length `DACE_STRLEN`
     /// * `nstrs` - Number of lines in strs
     ///
     /// *This routine can read both DACE output strings as well as some COSY INFINITY
